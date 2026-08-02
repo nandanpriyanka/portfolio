@@ -1,0 +1,39 @@
+:root{
+  /* 4px base, with a 6px half-step. Vertical rhythm leans on 24 / 40 / 72. */
+  --space-0:0px;
+  --space-1:4px;
+  --space-2:6px;
+  --space-3:8px;
+  --space-4:12px;
+  --space-5:16px;
+  --space-6:24px;
+  --space-7:32px;
+  --space-8:40px;
+  --space-9:56px;
+  --space-10:72px;
+  --space-11:96px;
+  --space-12:128px;
+
+  /* Radii — architectural: mostly square, one soft "arch" radius for imagery */
+  --radius-none:0px;
+  --radius-xs:2px;
+  --radius-sm:3px;
+  --radius-md:5px;
+  --radius-lg:10px;
+  --radius-pill:999px;
+  --radius-arch:180px 180px 5px 5px; /* jaali/arch top for portraits + images */
+
+  /* Borders */
+  --border-width-hair:1px;
+  --border-width-thick:2px;
+  --rule-inset:1px solid var(--border-hairline);
+
+  /* Layout */
+  --page-max:1160px;
+  --page-narrow:760px;
+  --gutter:32px;
+  --gutter-sm:20px;
+  --nav-height:64px;
+  --timeline-rail:2px;
+  --timeline-gutter:104px; /* date column width on the CV rail */
+}

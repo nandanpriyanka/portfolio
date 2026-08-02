@@ -1,0 +1,57 @@
+:root{
+  /* Families — Newsreader (editorial serif, warm), Archivo (architectural
+     sans), JetBrains Mono (engineering metadata). See tokens/fonts.css. */
+  --font-display:"Newsreader",Georgia,"Times New Roman",serif;
+  --font-sans:"Archivo","Helvetica Neue",Helvetica,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  /* Sizes — display steps are ~1.4x, text steps ~1.16x */
+  --size-display-1:76px;
+  --size-display-2:54px;
+  --size-display-3:40px;
+  --size-h1:31px;
+  --size-h2:24px;
+  --size-h3:19px;
+  --size-body-lg:18px;
+  --size-body:16px;
+  --size-small:14px;
+  --size-micro:12.5px;
+  --size-label:11.5px;
+
+  /* Line heights */
+  --leading-display:1.04;
+  --leading-tight:1.18;
+  --leading-snug:1.35;
+  --leading-body:1.62;
+  --leading-loose:1.75;
+
+  /* Tracking */
+  --tracking-display:-0.022em;
+  --tracking-heading:-0.012em;
+  --tracking-body:0em;
+  --tracking-label:0.14em;
+  --tracking-mono:0.01em;
+
+  /* Weights — display serif stays light/regular, never bold */
+  --weight-display:300;
+  --weight-regular:400;
+  --weight-medium:500;
+  --weight-semibold:600;
+
+  /* Measure */
+  --measure-prose:64ch;
+  --measure-narrow:46ch;
+
+  /* Composite roles */
+  --type-display-1:var(--weight-display) var(--size-display-1)/var(--leading-display) var(--font-display);
+  --type-display-2:var(--weight-display) var(--size-display-2)/var(--leading-display) var(--font-display);
+  --type-display-3:var(--weight-regular) var(--size-display-3)/var(--leading-tight) var(--font-display);
+  --type-h1:var(--weight-regular) var(--size-h1)/var(--leading-tight) var(--font-display);
+  --type-h2:var(--weight-medium) var(--size-h2)/var(--leading-snug) var(--font-sans);
+  --type-h3:var(--weight-semibold) var(--size-h3)/var(--leading-snug) var(--font-sans);
+  --type-body:var(--weight-regular) var(--size-body)/var(--leading-body) var(--font-sans);
+  --type-body-lg:var(--weight-regular) var(--size-body-lg)/var(--leading-loose) var(--font-sans);
+  --type-small:var(--weight-regular) var(--size-small)/var(--leading-snug) var(--font-sans);
+  --type-mono:var(--weight-regular) var(--size-micro)/var(--leading-snug) var(--font-mono);
+  --type-label:var(--weight-medium) var(--size-label)/1.2 var(--font-mono);
+}

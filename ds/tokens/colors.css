@@ -1,0 +1,110 @@
+/* ── Base palette ─────────────────────────────────────────────────────────
+   Sampled from the reference interiors: lime-plaster walls, brick vaults,
+   Jaisalmer sandstone jaali, teak joinery, celadon upholstery, brass.      */
+:root{
+  /* Plaster — page + surface neutrals (warm, never grey) */
+  --paper-50:#FCFAF6;--paper-100:#F5F0E7;--paper-200:#EDE5D8;--paper-300:#DFD4C1;--paper-400:#CBBDA5;
+  /* Terracotta / brick — the primary accent */
+  --clay-100:#F6E3D8;--clay-300:#E0A883;--clay-500:#C0653B;--clay-600:#A94E2A;--clay-700:#8A3D20;--clay-800:#672D18;
+  /* Sandstone ochre — secondary warm, jaali light */
+  --ochre-100:#FAEFD8;--ochre-200:#F0DCB2;--ochre-400:#D9AE68;--ochre-600:#B0863F;
+  /* Teak / walnut joinery */
+  --teak-400:#A97748;--teak-500:#8A5A34;--teak-600:#6E4526;--teak-700:#553419;--teak-900:#33200F;
+  /* Celadon — the green upholstery; used sparingly for positive states */
+  --sage-100:#E6EBDE;--sage-300:#C2CFB2;--sage-500:#8C9E7B;--sage-700:#5F6F50;
+  /* Ink — text + charcoal stone */
+  --ink-900:#1F1B16;--ink-800:#2C2721;--ink-700:#3E372E;--ink-500:#6B6154;--ink-400:#8A7F70;--ink-300:#A99E8D;--ink-200:#C8BFAF;
+  /* Brass */
+  --brass-400:#C09A55;--brass-600:#93712F;
+
+  /* ── Semantic aliases (use these in components) ── */
+  --bg-page:var(--paper-100);
+  --bg-surface:var(--paper-50);
+  --bg-raised:#FFFFFF;
+  --bg-inset:var(--paper-200);
+  --bg-invert:var(--ink-900);
+  --bg-accent-soft:var(--clay-100);
+  --bg-scrim:rgba(31,27,22,.52);
+
+  --text-primary:var(--ink-900);
+  --text-secondary:var(--ink-700);
+  --text-muted:var(--ink-500);
+  --text-faint:var(--ink-400);
+  --text-invert:var(--paper-100);
+  --text-accent:var(--clay-600);
+  --text-on-accent:#FFF9F2;
+
+  --border-hairline:rgba(31,27,22,.08);
+  --border-subtle:rgba(31,27,22,.14);
+  --border-default:rgba(31,27,22,.22);
+  --border-strong:var(--ink-800);
+  --border-accent:var(--clay-500);
+
+  --accent:var(--clay-600);
+  --accent-hover:var(--clay-700);
+  --accent-press:var(--clay-800);
+  --accent-quiet:var(--clay-300);
+  --accent-2:var(--ochre-400);
+
+  --focus-ring:var(--teak-600);
+
+  --status-positive:var(--sage-700);
+  --status-positive-bg:var(--sage-100);
+  --status-caution:var(--ochre-600);
+  --status-caution-bg:var(--ochre-100);
+  --status-critical:var(--clay-700);
+  --status-critical-bg:var(--clay-100);
+  --status-neutral:var(--ink-500);
+  --status-neutral-bg:var(--paper-200);
+}
+
+/* ── Mood B — "Quiet plaster": almost all off-white, one terracotta accent ── */
+[data-theme="quiet"]{
+  --bg-page:var(--paper-50);
+  --bg-surface:#FFFFFF;
+  --bg-inset:var(--paper-100);
+  --bg-accent-soft:var(--paper-200);
+  --text-primary:var(--ink-800);
+  --text-secondary:var(--ink-500);
+  --text-accent:var(--clay-600);
+  --border-hairline:rgba(31,27,22,.06);
+  --border-subtle:rgba(31,27,22,.1);
+  --accent:var(--clay-600);
+  --accent-2:var(--ink-800);
+}
+
+/* ── Mood C — "Walnut night": brass + walnut on warm charcoal ── */
+[data-theme="night"]{
+  --bg-page:#191512;
+  --bg-surface:#221C17;
+  --bg-raised:#2A231C;
+  --bg-inset:#141110;
+  --bg-invert:var(--paper-100);
+  --bg-accent-soft:#3A2A1E;
+  --text-primary:#F2EADC;
+  --text-secondary:#CFC3AF;
+  --text-muted:#9B8E7B;
+  --text-faint:#7A6E5E;
+  --text-invert:var(--ink-900);
+  --text-accent:var(--brass-400);
+  --text-on-accent:#1F1B16;
+  --border-hairline:rgba(242,234,220,.09);
+  --border-subtle:rgba(242,234,220,.16);
+  --border-default:rgba(242,234,220,.28);
+  --border-strong:var(--paper-300);
+  --border-accent:var(--brass-400);
+  --accent:var(--brass-400);
+  --accent-hover:#D3AE68;
+  --accent-press:var(--brass-600);
+  --accent-quiet:var(--teak-500);
+  --accent-2:var(--clay-500);
+  --focus-ring:var(--brass-400);
+  --status-positive:var(--sage-300);
+  --status-positive-bg:#2A3122;
+  --status-caution:var(--ochre-200);
+  --status-caution-bg:#3A2E18;
+  --status-critical:var(--clay-300);
+  --status-critical-bg:#3D2016;
+  --status-neutral:var(--ink-300);
+  --status-neutral-bg:#2A231C;
+}

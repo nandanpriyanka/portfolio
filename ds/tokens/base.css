@@ -1,0 +1,19 @@
+/* Minimal element defaults so specimen cards, components and kits agree.
+   No layout opinions here beyond resets. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg-page);color:var(--text-primary);font:var(--type-body);letter-spacing:var(--tracking-body);text-wrap:pretty;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,figure,blockquote{margin:0}
+h1{font:var(--type-h1);letter-spacing:var(--tracking-heading)}
+h2{font:var(--type-h2)}
+h3{font:var(--type-h3)}
+img{display:block;max-width:100%}
+a{color:var(--text-accent);text-decoration:none;border-bottom:1px solid color-mix(in oklab,var(--text-accent) 35%,transparent);transition:var(--transition-control)}
+a:hover{color:var(--accent-hover);border-bottom-color:var(--accent-hover)}
+a:active{color:var(--accent-press)}
+:focus-visible{outline:none;box-shadow:var(--ring-focus);border-radius:var(--radius-xs)}
+button{font:inherit;color:inherit}
+hr{border:0;border-top:1px solid var(--border-subtle);margin:var(--space-8) 0}
+::selection{background:var(--clay-100);color:var(--ink-900)}
+.ds-label{font:var(--type-label);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-muted)}
+.ds-mono{font:var(--type-mono);letter-spacing:var(--tracking-mono)}

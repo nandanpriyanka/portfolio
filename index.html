@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priyanka Nandan — Senior Solution Architect &amp; Tech Lead</title>
+<meta name="description" content="Senior Solution Architect and Tech Lead. Fifteen years building banking platforms that have to be right on a regulatory deadline — Java, Spring Boot, Kafka, Kubernetes. Düsseldorf, Germany.">
+<meta name="author" content="Priyanka Nandan">
+<meta name="theme-color" content="#F5F0E7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Priyanka Nandan — Senior Solution Architect &amp; Tech Lead">
+<meta property="og:description" content="Fifteen years building the banking platforms that have to be right the first time.">
+<meta property="og:image" content="assets/portrait.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/portrait.png">
+<link rel="stylesheet" href="ds/tokens/fonts.css">
+<link rel="stylesheet" href="ds/tokens/colors.css">
+<link rel="stylesheet" href="ds/tokens/typography.css">
+<link rel="stylesheet" href="ds/tokens/spacing.css">
+<link rel="stylesheet" href="ds/tokens/elevation.css">
+<link rel="stylesheet" href="ds/tokens/motion.css">
+<link rel="stylesheet" href="ds/tokens/base.css">
+<link rel="stylesheet" href="ds/styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.js"></script>
+<script src="ds/_ds_bundle.js"></script>
+<style>
+body{margin:0;background:var(--bg-page);color:var(--text-primary);font:var(--type-body)}
+a{color:var(--text-accent);text-decoration:none}a:hover{color:var(--accent-hover)}
+.wrap{max-width:var(--page-max,1160px);margin:0 auto;padding:0 32px}
+/* reveals */
+.rise{opacity:0;transform:translateY(10px);transition:opacity var(--duration-reveal,720ms) var(--ease-out),transform var(--duration-reveal,720ms) var(--ease-out)}
+.rise.in{opacity:1;transform:none}
+.lmask{display:block;overflow:hidden}
+.lmask>span{display:block;transform:translateY(102%);transition:transform 900ms var(--ease-out)}
+.lmask.in>span{transform:none}
+/* loader */
+#loader{position:fixed;inset:0;z-index:90;background:var(--bg-page);display:grid;grid-template-rows:1fr auto;padding:48px 32px;transition:opacity 520ms var(--ease-out),visibility 520ms}
+#loader.done{opacity:0;visibility:hidden}
+.ldbar{height:2px;background:var(--border-subtle);position:relative;overflow:hidden}
+.ldbar i{position:absolute;inset:0 auto 0 0;background:var(--accent);display:block}
+/* cursor */
+#cdot,#cchar{position:fixed;left:0;top:0;z-index:95;pointer-events:none;will-change:transform}
+#cdot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:999px;background:var(--accent);transition:opacity 200ms var(--ease-standard)}
+#cchar{margin:-26px 0 0 -26px;width:52px;height:52px;display:grid;place-items:center;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-md);box-shadow:var(--shadow-2)}
+#cchar.hot{border-color:var(--border-accent);box-shadow:var(--shadow-3)}
+#cchar svg{width:36px;height:36px}
+#csay{position:fixed;left:0;top:0;z-index:95;pointer-events:none;max-width:230px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:10px 13px;transform-origin:0 0;transition:opacity 240ms var(--ease-standard)}
+#csay .cs-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+/* marquee */
+.mq{overflow:hidden;border-top:1px solid var(--border-hairline);border-bottom:1px solid var(--border-hairline);padding:18px 0}
+.mq-in{display:flex;gap:48px;width:max-content;animation:mq 38s linear infinite}
+.mq:hover .mq-in{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.navlink{font:var(--type-label);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);padding-bottom:4px;border-bottom:1px solid transparent;transition:color 160ms var(--ease-standard),border-color 160ms var(--ease-standard);cursor:pointer}
+.navlink:hover{color:var(--text-secondary)}
+.navlink.on{color:var(--text-primary);border-bottom-color:var(--border-accent)}
+/* guide */
+.guide{position:fixed;z-index:40;display:flex;align-items:center;gap:14px;transition:top 640ms var(--ease-out)}
+.guide-fig{width:62px;height:62px;flex:none;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-md);display:grid;place-items:center;cursor:pointer;transition:border-color 160ms var(--ease-standard),box-shadow 240ms var(--ease-standard),transform 240ms var(--ease-standard)}
+.guide-fig:hover{border-color:var(--border-default);box-shadow:var(--shadow-3);transform:translateY(-2px)}
+.guide-fig:focus-visible{outline:none;box-shadow:var(--ring-focus)}
+.guide-bubble{max-width:252px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:14px 16px;transition:opacity 240ms var(--ease-standard),transform 240ms var(--ease-standard)}
+.blink{animation:pn-blink 6.5s var(--ease-standard) infinite}
+.typing{animation:pn-type 1.6s steps(2,end) infinite}
+@keyframes pn-blink{0%,96%,100%{opacity:1}97.5%{opacity:.15}}
+@keyframes pn-type{0%,49%{opacity:.25}50%,100%{opacity:1}}
+.portrait-real img{filter:saturate(.92) contrast(1.02) sepia(.06)}
+@media (prefers-reduced-motion:reduce){.rise,.lmask>span,.guide,.guide-bubble{transition-duration:1ms}.mq-in,.blink,.typing{animation:none}}
+@media (max-width:900px){.grid2{grid-template-columns:1fr!important;gap:40px!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const DS = window.PriyankaNandanDesignSystem_0149be;
+const { Button, Tag, Card, SectionHeading, Icon, TimelineEntry, SkillGroup, StatBlock, PullQuote, MetaRow, Portrait } = DS;
+const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SECTIONS = [["opening","Opening"],["journey","Journey"],["work","Work"],["toolkit","Toolkit"],["contact","Contact"]];
+const EMAIL = "priyankanandan1406@gmail.com";
+const LINKEDIN = "https://www.linkedin.com/in/priyanka-nandan"; /* confirm — placeholder */
+const goTo = id => { const el=document.getElementById(id); if(el) window.scrollTo({top:el.offsetTop-64,behavior:RM?"auto":"smooth"}); };
+
+/* ── scroll plumbing ──────────────────────────────────── */
+function useScrollY(){
+  const [y,setY] = React.useState(0);
+  React.useEffect(()=>{
+    let f=0; const on=()=>{ if(f) return; f=requestAnimationFrame(()=>{f=0;setY(window.scrollY);}); };
+    on(); addEventListener("scroll",on,{passive:true}); addEventListener("resize",on);
+    return ()=>{removeEventListener("scroll",on);removeEventListener("resize",on);cancelAnimationFrame(f);};
+  },[]);
+  return y;
+}
+function useProgress(ref,{start=0.9,end=0.1}={}){
+  const y = useScrollY(); const [p,setP] = React.useState(0);
+  React.useEffect(()=>{
+    const el=ref.current; if(!el) return;
+    const r=el.getBoundingClientRect(); const vh=innerHeight;
+    const total=r.height + vh*(start-end);
+    setP(Math.max(0,Math.min(1,(vh*start - r.top)/total)));
+  },[y]);
+  return p;
+}
+function useReveal(){
+  const ref = React.useRef(null);
+  React.useEffect(()=>{
+    const el=ref.current; if(!el) return;
+    const kids=[el,...el.querySelectorAll("[data-rise]")];
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting||e.boundingClientRect.bottom<0){e.target.classList.add("in");io.unobserve(e.target);} }),{rootMargin:"0px 0px -10% 0px",threshold:.12});
+    kids.forEach(k=>{k.classList.add("rise");io.observe(k);});
+    return ()=>io.disconnect();
+  },[]);
+  return ref;
+}
+const Section = ({id,children,style}) => { const r=useReveal(); return <section id={id} ref={r} style={style}>{children}</section>; };
+
+/* masked line reveal, delayed */
+function Lines({lines,delay=0,ready=true,style}){
+  return <>{lines.map((l,i)=>(
+    <span key={i} className={"lmask"+(ready?" in":"")} style={style}>
+      <span style={{transitionDelay:(delay+i*110)+"ms"}}>{l}</span>
+    </span>
+  ))}</>;
+}
+function Counter({value,unit,label,note,go}){
+  const [n,setN]=React.useState(RM||!go?value:0);
+  const ref=React.useRef(null);
+  React.useEffect(()=>{
+    if(RM) return;
+    const io=new IntersectionObserver(es=>es.forEach(e=>{
+      if(!e.isIntersecting) return; io.disconnect();
+      const t0=performance.now();
+      const tick=t=>{const p=Math.min(1,(t-t0)/900);setN(Math.round(value*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(tick);};
+      requestAnimationFrame(tick);
+    }),{threshold:.6});
+    if(ref.current) io.observe(ref.current);
+    return ()=>io.disconnect();
+  },[value]);
+  return <div ref={ref}><StatBlock value={String(n)} unit={unit} label={label} note={note} /></div>;
+}
+
+/* ── loader ───────────────────────────────────────────── */
+function Loader({onDone}){
+  const [n,setN]=React.useState(0);
+  const [done,setDone]=React.useState(false);
+  React.useEffect(()=>{
+    if(RM){ setN(100); setDone(true); onDone(); return; }
+    const t0=performance.now();
+    const tick=t=>{ const p=Math.min(1,(t-t0)/1500); setN(Math.round(100*(1-Math.pow(1-p,3))));
+      if(p<1) requestAnimationFrame(tick); else { onDone(); setTimeout(()=>setDone(true),260); } };
+    requestAnimationFrame(tick);
+  },[]);
+  return (
+    <div id="loader" className={done?"done":""} aria-hidden="true">
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}>
+        <span style={{font:"var(--type-label)",letterSpacing:".14em",textTransform:"uppercase",color:"var(--text-muted)"}}>Priyanka Nandan · Düsseldorf</span>
+        <span style={{font:"var(--type-label)",letterSpacing:".14em",color:"var(--text-accent)"}}>{String(n).padStart(3,"0")}</span>
+      </div>
+      <div>
+        <div style={{font:"var(--type-display-2)",letterSpacing:"-.022em",marginBottom:28,maxWidth:"18ch"}}>Fifteen years, loading in order.</div>
+        <div className="ldbar"><i style={{width:n+"%"}} /></div>
+      </div>
+    </div>
+  );
+}
+
+/* ── cursor — the character follows the pointer ─────────── */
+const FIGURE = (
+  <svg viewBox="0 0 64 64" aria-hidden="true">
+    <g className="blink">
+      <circle cx="32" cy="15.5" r="6.4" fill="none" stroke="var(--text-primary)" strokeWidth="3" />
+      <circle cx="24.2" cy="12" r="3.1" fill="var(--text-primary)" />
+    </g>
+    <path d="M20 34C20 27 25.4 24 32 24C38.6 24 44 27 44 34" fill="none" stroke="var(--text-primary)" strokeWidth="3" strokeLinecap="round" />
+    <rect x="14.5" y="30.5" width="35" height="15" rx="2" fill="var(--accent)" stroke="var(--bg-surface)" strokeWidth="2" />
+    <g className="typing" fill="var(--text-on-accent)" opacity=".9"><circle cx="26" cy="38" r="1.6" /><circle cx="38" cy="38" r="1.6" /></g>
+    <path d="M10.5 46H53.5L57.5 52H6.5Z" fill="var(--text-primary)" stroke="var(--bg-surface)" strokeWidth="1.4" />
+  </svg>
+);
+function CharacterCursor({ active, say, fine }){
+  const [hot,setHot] = React.useState(false);
+  React.useEffect(()=>{
+    if(!fine) return;
+    const dot=document.getElementById("cdot"), ch=document.getElementById("cchar"), sy=document.getElementById("csay");
+    let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y,f;
+    const move=e=>{
+      x=e.clientX;y=e.clientY;
+      dot.style.transform=`translate(${x}px,${y}px)`;
+      const over=!!e.target.closest("button,a,[role=button],.pn-card,.navlink,input,textarea");
+      ch.classList.toggle("hot",over); setHot(over);
+    };
+    const loop=()=>{
+      cx+=(x-cx)*.14; cy+=(y-cy)*.14;
+      const flip = x < cx-0.6 ? -1 : 1;
+      ch.style.transform=`translate(${cx}px,${cy}px) scaleX(${flip})`;
+      const right = cx < innerWidth-320;
+      sy.style.transform=`translate(${right?cx+36:cx-266}px,${cy-14}px)`;
+      f=requestAnimationFrame(loop);
+    };
+    addEventListener("pointermove",move,{passive:true}); loop();
+    document.documentElement.style.cursor="none";
+    return ()=>{removeEventListener("pointermove",move);cancelAnimationFrame(f);document.documentElement.style.cursor="";};
+  },[fine]);
+  if(!fine) return null;
+  return (<>
+    <div id="cdot" style={{opacity:hot?1:.55}} />
+    <div id="cchar">{FIGURE}</div>
+    <div id="csay" style={{opacity:say.open?1:0}}>
+      <div className="cs-h">
+        <span style={{font:"var(--type-label)",letterSpacing:".14em",color:"var(--text-accent)"}}>{say.n}</span>
+        <span style={{font:"var(--type-label)",letterSpacing:".14em",textTransform:"uppercase",color:"var(--text-muted)"}}>{say.title}</span>
+      </div>
+      <p style={{font:"var(--type-small)",color:"var(--text-secondary)",margin:0}}>{hot?"Click — I will take you there.":say.t}</p>
+    </div>
+  </>);
+}
+
+/* ── nav ──────────────────────────────────────────────── */
+function Nav(){
+  const y=useScrollY(); const [active,setActive]=React.useState("opening");
+  const h=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  React.useEffect(()=>{ let cur="opening";
+    SECTIONS.forEach(([id])=>{const el=document.getElementById(id); if(el&&el.getBoundingClientRect().top<=innerHeight*.38) cur=id;});
+    setActive(cur);
+  },[y]);
+  return (
+    <nav style={{position:"fixed",top:0,left:0,right:0,height:64,zIndex:30,display:"flex",alignItems:"center",gap:28,padding:"0 32px",background:"color-mix(in oklab,var(--bg-page) 82%,transparent)",backdropFilter:"saturate(1.05) blur(14px)",borderBottom:"1px solid var(--border-hairline)"}}>
+      <div style={{position:"absolute",left:0,bottom:-1,height:2,width:Math.min(100,(y/h)*100)+"%",background:"var(--accent)"}} />
+      <span style={{fontFamily:"var(--font-display)",fontSize:22,letterSpacing:"-.012em",marginRight:"auto"}}>Priyanka Nandan</span>
+      {SECTIONS.map(([id,l])=><span key={id} className={"navlink"+(active===id?" on":"")} onClick={()=>goTo(id)}>{l}</span>)}
+      <Button size="sm" variant="secondary" iconRight={<Icon name="arrow-right" size={16} />} onClick={()=>goTo("journey")}>Read the CV</Button>
+    </nav>
+  );
+}
+
+/* ── 01 opening ───────────────────────────────────────── */
+function Opening({ready}){
+  const y=useScrollY();
+  const drift=RM?0:Math.min(80,y*0.12);
+  return (
+    <section id="opening" style={{minHeight:"100vh",display:"flex",flexDirection:"column",paddingTop:64,boxSizing:"border-box"}}>
+      <div className="wrap grid2" style={{display:"grid",gridTemplateColumns:"1.9fr 0.72fr",gap:72,alignItems:"end",paddingTop:120,paddingBottom:64}}>
+        <div style={{transform:`translateY(${-drift*0.35}px)`}}>
+          <div style={{overflow:"hidden",marginBottom:28}}>
+            <p style={{font:"var(--type-label)",letterSpacing:".14em",textTransform:"uppercase",color:"var(--text-accent)",margin:0,display:"flex",gap:12,flexWrap:"wrap",transform:ready?"none":"translateY(102%)",transition:"transform 900ms var(--ease-out)"}}>
+              <span>Düsseldorf</span><span style={{color:"var(--text-faint)"}}>·</span><span>2009 → now</span><span style={{color:"var(--text-faint)"}}>·</span><span>available immediately</span>
+            </p>
+          </div>
+          <h1 style={{margin:0,font:"var(--type-display-1)",fontSize:"clamp(48px,6.4vw,92px)",lineHeight:1.02,letterSpacing:"-.026em"}}>
+            <Lines ready={ready} delay={120} lines={["I make","complicated systems","obvious."]} />
+          </h1>
+          <div style={{overflow:"hidden",marginTop:36}}>
+            <p style={{font:"var(--type-body-lg)",color:"var(--text-secondary)",maxWidth:"58ch",margin:0,opacity:ready?1:0,transform:ready?"none":"translateY(12px)",transition:"opacity 720ms var(--ease-out) 520ms,transform 720ms var(--ease-out) 520ms"}}>Senior Solution Architect &amp; Tech Lead. Fifteen years building the banking platforms that have to be right on a regulatory deadline, in more than one country, on the day the law changes.</p>
+          </div>
+          <div style={{display:"flex",gap:16,marginTop:40,opacity:ready?1:0,transform:ready?"none":"translateY(12px)",transition:"opacity 720ms var(--ease-out) 640ms,transform 720ms var(--ease-out) 640ms"}}>
+            <Button iconRight={<Icon name="arrow-right" size={18} />} onClick={()=>goTo("journey")}>Start the story</Button>
+            <Button variant="ghost" iconLeft={<Icon name="download" size={18} />} onClick={()=>{const a=document.createElement("a");a.href="cv.pdf";a.download="";document.body.appendChild(a);a.click();a.remove();}}>Download CV</Button>
+          </div>
+        </div>
+        <div style={{transform:`translateY(${drift*0.5}px)`,opacity:ready?1:0,transition:"opacity 900ms var(--ease-out) 400ms",maxWidth:284,justifySelf:"end",alignSelf:"start",marginTop:-24,width:"100%"}}>
+          <Portrait className="portrait-real" src="assets/portrait.png" alt="Priyanka Nandan, Düsseldorf" ratio="3 / 4" caption="Düsseldorf · 2026" />
+        </div>
+      </div>
+      <div className="wrap" style={{marginTop:"auto",borderTop:"1px solid var(--border-hairline)",display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:40,padding:"36px 32px 44px"}}>
+        <Counter go={ready} value={15} unit="yrs" label="On the JVM" />
+        <Counter go={ready} value={100} unit="+" label="Regulatory feeds" />
+        <Counter go={ready} value={50} unit="%" label="Lower processing cost" />
+        <Counter go={ready} value={6} unit="hrs" label="Release prep, from 2 days" />
+      </div>
+      <Marquee />
+    </section>
+  );
+}
+const TICKER = ["Java","Spring Boot","Kafka","Hadoop","PySpark","Kubernetes","Terraform","OpenShift","Drools","Azure OpenAI","FATCA","CRS","Microservices","Event-driven"];
+const Marquee = () => (
+  <div className="mq">
+    <div className="mq-in">
+      {[0,1].map(k=>TICKER.map((t,i)=>(
+        <span key={k+"-"+i} style={{font:"var(--type-mono)",color:"var(--text-muted)",whiteSpace:"nowrap",display:"flex",gap:48,alignItems:"center"}}>
+          {t}<span style={{color:"var(--border-accent)"}}>·</span>
+        </span>
+      )))}
+    </div>
+  </div>
+);
+
+/* ── 02 journey — pinned year, drawn rail ─────────────── */
+const CHAPTERS = [
+  {yr:"2009",city:"Kolkata",org:"Cognizant",head:"The first JVM",body:"Treasury and payment systems for BNY Mellon. I learned that in banking the boring part — reconciliation, EDI, the batch that must not fail — is the interesting part."},
+  {yr:"2013",city:"Kolkata",org:"Capgemini",head:"Scale, and other people's code",body:"Morgan Stanley's global real estate platform. Enterprise Java across multiple releases, and my first taste of owning a system rather than a ticket."},
+  {yr:"2016",city:"Pune",org:"Citibank",head:"Rules as a first-class citizen",body:"The Global Concentration Engine, moving liquidity across a treasury at volume. I became the subject-matter expert for a Drools rule base that decided where money went."},
+  {yr:"2017",city:"Bangalore",org:"Deutsche Bank",head:"Architecture, then leadership",body:"Eight years across two tax platforms — a modernisation, an ingestion framework, an AI co-pilot, and the teams that built them."},
+  {yr:"2025",city:"Düsseldorf",org:"Next",head:"A new country, same question",body:"I moved to Germany, I am learning the language, and I am looking for the next platform that has to be right the first time."},
+];
+function Journey(){
+  const railRef=React.useRef(null);
+  const prog=useProgress(railRef,{start:.55,end:.45});
+  const idx=Math.min(CHAPTERS.length-1,Math.floor(prog*CHAPTERS.length+0.001));
+  const reached=i=>prog>=(i+.12)/CHAPTERS.length;
+  const cur=CHAPTERS[Math.max(0,idx)];
+  return (
+    <Section id="journey" style={{padding:"96px 0"}}>
+      <div className="wrap">
+        <SectionHeading numbered="02" eyebrow="The journey" title="Four cities, one long argument with complexity" description="Banking and financial services throughout — Kolkata, Pune, Bangalore, now Düsseldorf." />
+      </div>
+      <div className="wrap grid2" style={{marginTop:64,display:"grid",gridTemplateColumns:"1fr 1.55fr",gap:96,alignItems:"start"}}>
+        <div style={{position:"sticky",top:140,alignSelf:"start"}}>
+          <div key={cur.yr} style={{font:"var(--type-display-1)",fontSize:"clamp(56px,7vw,104px)",letterSpacing:"-.026em",lineHeight:1,color:"var(--text-primary)"}}>{cur.yr}</div>
+          <div style={{font:"var(--type-label)",letterSpacing:".14em",textTransform:"uppercase",color:"var(--text-accent)",marginTop:12}}>{cur.city}</div>
+          <div style={{font:"var(--type-small)",color:"var(--text-muted)",marginTop:6}}>{cur.org}</div>
+          <div style={{marginTop:28,height:2,background:"var(--border-subtle)",position:"relative"}}>
+            <div style={{position:"absolute",inset:"0 auto 0 0",width:(prog*100)+"%",background:"var(--accent)"}} />
+          </div>
+          <div style={{font:"var(--type-label)",letterSpacing:".14em",color:"var(--text-faint)",marginTop:10}}>{String(idx+1).padStart(2,"0")} / {String(CHAPTERS.length).padStart(2,"0")}</div>
+        </div>
+        <div ref={railRef} style={{display:"grid",gridTemplateColumns:"2px 1fr",columnGap:32,gridTemplateRows:`repeat(${CHAPTERS.length},auto)`}}>
+          <div style={{gridColumn:1,gridRow:"1 / -1",background:"var(--border-subtle)",position:"relative"}}>
+            <div style={{position:"absolute",inset:"0 0 auto 0",height:(prog*100)+"%",background:"var(--accent)"}} />
+          </div>
+          {CHAPTERS.map((c,i)=>(
+            <React.Fragment key={c.yr}>
+              <div style={{gridColumn:1,gridRow:i+1,position:"relative"}}>
+                <span style={{position:"absolute",left:-5,top:6,width:12,height:12,borderRadius:999,background:reached(i)?"var(--accent)":"var(--bg-page)",border:"2px solid "+(reached(i)?"var(--accent)":"var(--border-default)"),transition:"background 240ms var(--ease-standard),border-color 240ms var(--ease-standard)"}} />
+              </div>
+              <div data-rise style={{gridColumn:2,gridRow:i+1,paddingBottom:72,opacity:reached(i)?1:.55,transition:"opacity 420ms var(--ease-standard)"}}>
+                <div style={{font:"var(--type-label)",letterSpacing:".14em",textTransform:"uppercase",color:"var(--text-muted)",marginBottom:10}}>{c.org} · {c.yr}</div>
+                <h3 style={{font:"var(--type-h2)",margin:0}}>{c.head}</h3>
+                <p style={{font:"var(--type-body)",color:"var(--text-secondary)",maxWidth:"58ch",margin:"12px 0 0"}}>{c.body}</p>
+              </div>
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+      <div className="wrap" style={{marginTop:24}}>
+        <TimelineEntry period="10/2017 – 09/2025" role="Senior Solution Architect & Tech Lead" org="Deutsche Bank" location="Bangalore, India" current
+          summary="Tax reporting and transaction tax platforms serving FATCA and CRS across multiple countries."
+          bullets={["Architected the bank's AI-powered Co-Pilot platform as a distributed microservices system built with Java, Spring Boot and Azure OpenAI.","Designed a metadata-driven tax data ingestion platform with YAML-configured workflows, supporting 100+ regulatory feeds and halving processing cost.","Automated CI/CD and deployment, cutting release preparation from about two days to under six hours."]}
+          tech={["Java","Spring Boot","Kafka","Hadoop","PySpark","Kubernetes","Terraform"]} defaultOpen />
+        <TimelineEntry period="03/2016 – 09/2017" role="Senior Software Engineer" org="Citibank" location="Pune, India"
+          summary="Global Concentration Engine — enterprise liquidity management for treasury operations."
+          bullets={["Built liquidity management services in Java, Spring and Hibernate, and acted as SME for the Drools business rules."]}
+          tech={["Java","Spring","Hibernate","Drools","Oracle"]} />
+        <TimelineEntry period="08/2013 – 03/2016" role="Software Engineer" org="Capgemini" location="Kolkata, India"
+          summary="GRID — Morgan Stanley's global real estate investment platform."
+          bullets={["Built enterprise applications and backend services in Java and Spring MVC across multiple releases."]}
+          tech={["Java","Spring MVC","Sybase"]} />
+        <TimelineEntry period="11/2009 – 07/2013" role="Software Engineer" org="Cognizant" location="Kolkata, India"
+          summary="BNY Mellon treasury and payment systems."
+          bullets={["Delivered EDI payment processing enhancements in Java and Spring."]}
+          tech={["Java","Spring MVC","Hibernate","Oracle"]} />
+      </div>
+    </Section>
+  );
+}
+
+/* ── 03 work — stacked case studies ───────────────────── */
+const CASES = [
+  {when:"Deutsche Bank · 2022 – 2025",title:"Tax data ingestion, turned inside out",
+   quote:"A platform where adding the hundred-and-first country is a config file, not a project.",
+   cols:[["The problem","100+ regulatory feeds, each onboarded by hand. Every new country meant new code, a new release and a new set of manual support activities to keep it alive."],
+         ["What I did","A metadata-driven ingestion platform: workflows declared in YAML, validated and executed by one engine. Feed onboarding became configuration, not development."],
+         ["What changed","35+ manual support activities eliminated and processing cost halved. A new feed goes live without a code change."]],
+   stats:[[100,"+","Regulatory feeds"],[50,"%","Lower processing cost"],[35,"+","Manual activities removed"]],
+   tech:["Java","Spring Boot","PySpark","Hadoop","Kubernetes","Terraform"]},
+  {when:"Deutsche Bank · 2023 – 2025",title:"An AI co-pilot the bank could actually deploy",
+   quote:"The hard part was never the model. It was the architecture that let it near real data.",
+   cols:[["The problem","Analysts spent their days asking the same questions of a platform that could only answer them in SQL, through a queue of tickets."],
+         ["What I did","Designed the co-pilot as a distributed microservices system from scratch — Java, Spring Boot and Azure OpenAI behind REST APIs, deployed cloud-native."],
+         ["What changed","Enterprise data reached AI services through a governed integration layer, and the Client Reference Data API became the point every service reads from."]],
+   stats:[[10,"+","Microservices"],[1,"","Integration layer"],[15,"yrs","Of JVM behind it"]],
+   tech:["Java","Spring Boot","Azure OpenAI","REST APIs","Docker","OpenShift"]},
+];
+function Work(){
+  return (
+    <Section id="work" style={{padding:"96px 0",borderTop:"1px solid var(--border-hairline)"}}>
+      <div className="wrap"><SectionHeading numbered="03" eyebrow="The work" title="Two platforms, in detail" description="They stack as you scroll — the second settles over the first." /></div>
+      <div className="wrap" style={{marginTop:56}}>
+        {CASES.map((c,ci)=>(
+          <div key={c.title} style={{position:RM?"static":"sticky",top:96+ci*28,marginBottom:56}}>
+            <div className="pn-card" style={{background:"var(--bg-surface)",border:"1px solid var(--border-subtle)",borderRadius:"var(--radius-md)",padding:40,boxShadow:ci?"var(--shadow-3)":"none"}}>
+              <div style={{display:"flex",alignItems:"flex-end",justifyContent:"space-between",gap:40,flexWrap:"wrap"}}>
+                <h3 style={{font:"var(--type-h1)",margin:0,maxWidth:"20ch"}}>{c.title}</h3>
+                <div style={{font:"var(--type-label)",letterSpacing:".14em",textTransform:"uppercase",color:"var(--text-muted)",whiteSpace:"nowrap"}}>{c.when}</div>
+              </div>
+              <div style={{marginTop:32}}><PullQuote>{c.quote}</PullQuote></div>
+              <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:24,marginTop:40}}>
+                {c.cols.map(([h,b],i)=>(
+                  <Card key={h} variant={ci===0&&i===2?"accent":"inset"}>
+                    <div style={{font:"var(--type-label)",letterSpacing:".14em",textTransform:"uppercase",color:"var(--text-muted)",marginBottom:14}}>{h}</div>
+                    <p style={{font:"var(--type-body)",color:"var(--text-secondary)",margin:0}}>{b}</p>
+                  </Card>
+                ))}
+              </div>
+              <div style={{display:"grid",gridTemplateColumns:"1.55fr 1fr",gap:64,marginTop:40,borderTop:"1px solid var(--border-hairline)",paddingTop:32}}>
+                <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:32}}>
+                  {c.stats.map(([v,u,l])=><Counter key={l} value={v} unit={u} label={l} />)}
+                </div>
+                <SkillGroup label="Built with" items={c.tech} />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ── 04 toolkit — horizontal drift ────────────────────── */
+const SKILLS = [["Languages",["Java","Python","SQL","Shell","Perl"]],["Backend & frameworks",["Spring Boot","Spring MVC","Hibernate","JPA","REST APIs","Microservices","Drools / JRules"]],["Messaging & data",["Kafka","JMS","Hadoop","HDFS","PySpark","Batch processing"]],["Cloud & DevOps",["OpenShift","AWS","Kubernetes","Docker","Terraform","Jenkins","Grafana"]],["Architecture & leadership",["Solution architecture","Technical leadership","API gateway design","Event-driven architecture","Mentoring"]],["Domain",["Banking","Tax reporting","FATCA","CRS","Liquidity management","RegTech"]]];
+function Toolkit(){
+  const ref=React.useRef(null);
+  const p=useProgress(ref,{start:1,end:0});
+  const shift=RM?0:Math.min(1,Math.max(0,(p-.12)/.76))*46;
+  return (
+    <section id="toolkit" ref={ref} style={{height:RM?"auto":"260vh",borderTop:"1px solid var(--border-hairline)",position:"relative"}}>
+      <div style={{position:RM?"static":"sticky",top:64,height:RM?"auto":"calc(100vh - 64px)",display:"flex",flexDirection:"column",justifyContent:"center",overflow:"hidden",padding:"64px 0"}}>
+        <div className="wrap"><SectionHeading numbered="04" eyebrow="The toolkit" title="What I build with" description="Prose describes what was achieved; the chips list what with." /></div>
+        <div style={{marginTop:48,display:"flex",gap:32,paddingLeft:"max(32px, calc((100vw - 1160px)/2 + 32px))",transform:`translateX(-${shift}%)`,width:"max-content"}}>
+          {SKILLS.map(([l,items])=>(
+            <div key={l} style={{width:360,flex:"none",background:"var(--bg-surface)",border:"1px solid var(--border-subtle)",borderRadius:"var(--radius-md)",padding:28}}>
+              <SkillGroup label={l} items={items} />
+            </div>
+          ))}
+        </div>
+        <div className="wrap" style={{marginTop:32}}>
+          <div style={{height:2,background:"var(--border-subtle)",position:"relative",maxWidth:280}}>
+            <div style={{position:"absolute",inset:"0 auto 0 0",width:(shift/46*100||0)+"%",background:"var(--accent)"}} />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── 05 contact ───────────────────────────────────────── */
+function Contact(){
+  return (
+    <Section id="contact" style={{padding:"96px 0 120px",borderTop:"1px solid var(--border-hairline)"}}>
+      <div className="wrap grid2" style={{display:"grid",gridTemplateColumns:"1.55fr 1fr",gap:96,alignItems:"start"}}>
+        <div>
+          <SectionHeading numbered="05" eyebrow="Contact" title="Tell me what is tangled" />
+          <p style={{font:"var(--type-body-lg)",color:"var(--text-secondary)",maxWidth:"58ch",margin:"24px 0 0"}}>I am in Düsseldorf, on a dependent Blue Card, and can start immediately. If you are rebuilding a platform that carries regulatory weight, I would like to hear about it.</p>
+          <div style={{display:"flex",gap:16,marginTop:36}}>
+            <Button iconLeft={<Icon name="mail" size={18} />} onClick={()=>{location.href="mailto:"+EMAIL+"?subject=Hello%20Priyanka";}}>Get in touch</Button>
+            <Button variant="secondary" iconRight={<Icon name="arrow-up-right" size={18} />} onClick={()=>window.open(LINKEDIN,"_blank","noopener")}>LinkedIn</Button>
+          </div>
+        </div>
+        <Card variant="inset">
+          <dl style={{margin:0}}>
+            <MetaRow dense label="Based in" value="Düsseldorf, Germany" />
+            <MetaRow dense label="Email" value={EMAIL} href={"mailto:"+EMAIL} />
+            <MetaRow dense label="Work status" value="Dependent Blue Card — can join immediately" />
+            <MetaRow dense label="Languages" value="English C2 · Hindi · Bengali · German A1" />
+            <MetaRow dense label="Away from the terminal" value="Reading · Traveling · Painting · Crafting" />
+          </dl>
+        </Card>
+      </div>
+    </Section>
+  );
+}
+
+/* ── guide ────────────────────────────────────────────── */
+const LINES = {
+  opening:{n:"01",t:"Start here. One sentence about what I actually do."},
+  journey:{n:"02",t:"Keep scrolling — the year on the left changes as the rail fills."},
+  work:{n:"03",t:"Two platforms in detail. They stack as you go."},
+  toolkit:{n:"04",t:"This one moves sideways. Every tool I build with."},
+  contact:{n:"05",t:"I am in Düsseldorf and can start immediately. Say hello."},
+};
+function Guide(){
+  const y=useScrollY();
+  const [hidden,setHidden]=React.useState(()=>localStorage.getItem("pn-guide-hidden")==="1");
+  const [room,setRoom]=React.useState(false);
+  const [open,setOpen]=React.useState(true);
+  const h=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  const prog=Math.min(1,Math.max(0,y/h));
+  const [active,setActive]=React.useState("opening");
+  React.useEffect(()=>{ let cur="opening";
+    SECTIONS.forEach(([id])=>{const el=document.getElementById(id); if(el&&el.getBoundingClientRect().top<=innerHeight*.38) cur=id;});
+    setActive(cur);
+  },[y]);
+  React.useEffect(()=>{ const fit=()=>setRoom((innerWidth-1160)/2>=340); fit(); addEventListener("resize",fit); return ()=>removeEventListener("resize",fit); },[]);
+  React.useEffect(()=>{ setOpen(true); const t=setTimeout(()=>setOpen(false),4500); return ()=>clearTimeout(t); },[active]);
+  if(hidden||!room) return null;
+  const line=LINES[active];
+  const next=()=>{ const i=SECTIONS.findIndex(([id])=>id===active); goTo(SECTIONS[Math.min(SECTIONS.length-1,i+1)][0]); };
+  return (
+    <div className="guide" style={{top:`calc(22vh + ${prog*52}vh)`,left:"max(28px, calc((100vw - 1160px)/2 - 340px))"}} onMouseEnter={()=>setOpen(true)}>
+      <div className="guide-fig" role="button" tabIndex={0} aria-label="Go to the next section" onClick={next} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();next();}}}>
+        <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+          <g className="blink">
+            <circle cx="32" cy="15.5" r="6.4" fill="none" stroke="var(--text-primary)" strokeWidth="3" />
+            <circle cx="24.2" cy="12" r="3.1" fill="var(--text-primary)" />
+          </g>
+          <path d="M20 34C20 27 25.4 24 32 24C38.6 24 44 27 44 34" fill="none" stroke="var(--text-primary)" strokeWidth="3" strokeLinecap="round" />
+          <rect x="14.5" y="30.5" width="35" height="15" rx="2" fill="var(--accent)" stroke="var(--bg-surface)" strokeWidth="2" />
+          <g className="typing" fill="var(--text-on-accent)" opacity=".9"><circle cx="26" cy="38" r="1.6" /><circle cx="38" cy="38" r="1.6" /></g>
+          <path d="M10.5 46H53.5L57.5 52H6.5Z" fill="var(--text-primary)" stroke="var(--bg-surface)" strokeWidth="1.4" />
+        </svg>
+      </div>
+      <div className="guide-bubble" style={{opacity:open?1:0,transform:open?"none":"translateX(-6px)",pointerEvents:open?"auto":"none"}}>
+        <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8}}>
+          <span style={{font:"var(--type-label)",letterSpacing:".14em",color:"var(--text-accent)"}}>{line.n}</span>
+          <span style={{font:"var(--type-label)",letterSpacing:".14em",textTransform:"uppercase",color:"var(--text-muted)",marginRight:"auto"}}>{SECTIONS.find(([id])=>id===active)[1]}</span>
+          <button onClick={()=>{localStorage.setItem("pn-guide-hidden","1");setHidden(true);}} aria-label="Hide the guide" style={{background:"none",border:"none",padding:2,cursor:"pointer",color:"var(--text-faint)",font:"var(--type-label)",lineHeight:1}}>×</button>
+        </div>
+        <p style={{font:"var(--type-small)",color:"var(--text-secondary)",margin:0}}>{line.t}</p>
+      </div>
+    </div>
+  );
+}
+
+function App(){
+  const [ready,setReady]=React.useState(false);
+  const [fine,setFine]=React.useState(false);
+  const y=useScrollY();
+  const [active,setActive]=React.useState("opening");
+  const [open,setOpen]=React.useState(true);
+  React.useEffect(()=>{ setFine(!RM && matchMedia("(pointer:fine)").matches); },[]);
+  React.useEffect(()=>{ let cur="opening";
+    SECTIONS.forEach(([id])=>{const el=document.getElementById(id); if(el&&el.getBoundingClientRect().top<=innerHeight*.38) cur=id;});
+    setActive(cur);
+  },[y]);
+  React.useEffect(()=>{ setOpen(true); const t=setTimeout(()=>setOpen(false),4200); return ()=>clearTimeout(t); },[active]);
+  const say={...LINES[active],title:SECTIONS.find(([id])=>id===active)[1],open};
+  return (<>
+    <Loader onDone={()=>setReady(true)} />
+    <CharacterCursor fine={fine} say={say} active={active} />
+    <Nav />
+    <Opening ready={ready} /><Journey /><Work /><Toolkit /><Contact />
+    {!fine && <Guide />}
+    <footer style={{borderTop:"1px solid var(--border-hairline)",padding:"32px 0"}}>
+      <div className="wrap" style={{display:"flex",justifyContent:"space-between",gap:24,flexWrap:"wrap"}}>
+        <span style={{font:"var(--type-mono)",color:"var(--text-muted)"}}>Priyanka Nandan · Düsseldorf</span>
+        <span style={{font:"var(--type-mono)",color:"var(--text-faint)"}}>Built on my own design system</span>
+      </div>
+    </footer>
+  </>);
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
